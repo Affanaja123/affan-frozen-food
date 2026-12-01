@@ -104,7 +104,7 @@ export default function Navbar({ searchTerm, setSearchTerm, cartCount, onOpenCar
               </span>
               <input
                 type="text"
-                placeholder="Cari produk..."
+                placeholder="Search Product..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className={`w-52 lg:w-56 pl-9 pr-4 py-1.5 text-xs sm:text-sm rounded-full shadow-inner focus:outline-none focus:ring-2 focus:ring-red-300 transition bg-white text-gray-900 placeholder-gray-400 border border-gray-200`}

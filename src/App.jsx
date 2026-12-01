@@ -12,7 +12,9 @@ import AdminPesanan from './pages/admin/AdminPesanan';
 import AdminBarang from './pages/admin/barang/AdminBarang';
 import AdminTambahBarang from './pages/admin/barang/AdminTambahBarang';
 import AdminEditBarang from './pages/admin/barang/AdminEditBarang';
-import AdminKategori from './pages/admin/kategori/AdminKategori'; // <-- Import Halaman Admin Kategori
+import AdminKategori from './pages/admin/kategori/AdminKategori';
+import AdminTambahKategori from './pages/admin/kategori/AdminTambahKategori';
+import AdminEditKategori from './pages/admin/kategori/AdminEditKategori'; // <-- Import Halaman Edit Kategori
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 
@@ -23,6 +25,7 @@ export default function App() {
   
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null);
+  const [editingCategory, setEditingCategory] = useState(null); // <-- State untuk data kategori yang diedit
   const [activeSection, setActiveSection] = useState('home');
 
   // Mengambil state admin & view terakhir dari sessionStorage saat halaman dimuat/refresh
@@ -98,7 +101,11 @@ export default function App() {
     } else if (menu === 'tambah_barang') {
       setCurrentView('admin_tambah_barang');
     } else if (menu === 'kategori') {
-      setCurrentView('admin_kategori'); // <-- Menghubungkan menu kategori sidebar ke tampilan AdminKategori
+      setCurrentView('admin_kategori');
+    } else if (menu === 'tambah_kategori') {
+      setCurrentView('admin_tambah_kategori');
+    } else if (menu === 'edit_kategori') {
+      setCurrentView('admin_edit_kategori'); // <-- Navigasi ke halaman Edit Kategori
     } else {
       alert(`Navigasi ke menu admin: ${menu} (segera hadir)`);
     }
@@ -255,6 +262,38 @@ export default function App() {
           <AdminKategori
             onLogout={handleAdminLogout}
             onNavigate={handleAdminNavigate}
+            onAddCategory={() => setCurrentView('admin_tambah_kategori')}
+            onEditCategory={(category) => {
+              setEditingCategory(category);
+              setCurrentView('admin_edit_kategori');
+            }}
+          />
+        )}
+
+        {/* Tampilan Halaman Admin Tambah Kategori */}
+        {currentView === 'admin_tambah_kategori' && (
+          <AdminTambahKategori
+            onLogout={handleAdminLogout}
+            onNavigate={handleAdminNavigate}
+            onBack={() => setCurrentView('admin_kategori')}
+            onSave={(newCategory) => {
+              alert(`Kategori "${newCategory.name}" berhasil ditambahkan!`);
+              setCurrentView('admin_kategori');
+            }}
+          />
+        )}
+
+        {/* Tampilan Halaman Admin Edit Kategori */}
+        {currentView === 'admin_edit_kategori' && (
+          <AdminEditKategori
+            category={editingCategory}
+            onLogout={handleAdminLogout}
+            onNavigate={handleAdminNavigate}
+            onBack={() => setCurrentView('admin_kategori')}
+            onSave={(updatedCategory) => {
+              alert(`Kategori "${updatedCategory.name}" berhasil diperbarui!`);
+              setCurrentView('admin_kategori');
+            }}
           />
         )}
       </main>
@@ -270,7 +309,9 @@ export default function App() {
        currentView !== 'admin_barang' && 
        currentView !== 'admin_tambah_barang' && 
        currentView !== 'admin_edit_barang' && 
-       currentView !== 'admin_kategori' && <Footer />}
+       currentView !== 'admin_kategori' && 
+       currentView !== 'admin_tambah_kategori' && 
+       currentView !== 'admin_edit_kategori' && <Footer />}
 
       {/* Komponen Panel Keranjang / Cart Drawer */}
       <CartDrawer

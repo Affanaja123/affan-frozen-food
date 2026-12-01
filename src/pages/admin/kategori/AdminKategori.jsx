@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Search, Bell, Settings, Plus, Edit3, Trash2 } from 'lucide-react';
 import AdminSidebar from "../../../components/AdminSidebar";
 
-export default function AdminKategori({ onNavigate, onLogout }) {
+export default function AdminKategori({ onNavigate, onLogout, onAddCategory, onEditCategory }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [currentPage, setCurrentPage] = useState(1);
 
@@ -12,6 +12,22 @@ export default function AdminKategori({ onNavigate, onLogout }) {
         { id: 3, name: 'Bakso', totalProduct: '76 Item', createdAt: '15 Okt 2023', image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=100&auto=format&fit=crop&q=60' },
         { id: 4, name: 'Kentang Goreng', totalProduct: '50 Item', createdAt: '18 Okt 2023', image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=100&auto=format&fit=crop&q=60' },
     ]);
+
+    const handleTambahClick = () => {
+        if (onAddCategory) {
+            onAddCategory();
+        } else if (onNavigate) {
+            onNavigate('tambah_kategori');
+        }
+    };
+
+    const handleEditClick = (cat) => {
+        if (onEditCategory) {
+            onEditCategory(cat);
+        } else if (onNavigate) {
+            onNavigate('edit_kategori');
+        }
+    };
 
     return (
         <div className="flex h-screen bg-[#F8F9FA] font-sans overflow-hidden">
@@ -60,7 +76,11 @@ export default function AdminKategori({ onNavigate, onLogout }) {
                             <h2 className="text-base sm:text-xl font-bold text-gray-900 tracking-tight">Manajemen Kategori</h2>
                             <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5">Atur kategori produk frozen food untuk pengorganisasian inventaris yang lebih baik.</p>
                         </div>
-                        <button className="w-full sm:w-auto bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-medium px-5 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center space-x-2 cursor-pointer">
+                        <button
+                            type="button"
+                            onClick={handleTambahClick}
+                            className="w-full sm:w-auto bg-red-600 hover:bg-red-700 active:scale-[0.98] text-white font-medium px-5 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center space-x-2 cursor-pointer"
+                        >
                             <Plus size={16} />
                             <span>Tambah Kategori</span>
                         </button>
@@ -92,13 +112,16 @@ export default function AdminKategori({ onNavigate, onLogout }) {
                                             <td className="py-4 px-4 sm:px-6 text-gray-500">{cat.createdAt}</td>
                                             <td className="py-4 px-4 sm:px-8 text-right">
                                                 <div className="inline-flex items-center justify-end space-x-2">
-                                                    <button 
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleEditClick(cat)}
                                                         title="Edit"
                                                         className="w-10 h-10 rounded-xl bg-gray-100/80 hover:bg-gray-200 text-gray-700 flex items-center justify-center transition cursor-pointer shadow-2xs"
                                                     >
                                                         <Edit3 size={16} />
                                                     </button>
-                                                    <button 
+                                                    <button
+                                                        type="button"
                                                         title="Delete"
                                                         className="w-10 h-10 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition cursor-pointer shadow-2xs"
                                                     >
